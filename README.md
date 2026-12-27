@@ -1,939 +1,205 @@
-
-# Object Oriented Programming Notes - Last Minute Revision :white_check_mark: 
-
-Here we have last minute revision notes of object oriented programming language. These questions will familiarize you with the most important object-oriented programming concepts and help you ace your job interviews :raised_hands:
-
----
-
-###
-
-#### Join us for all the latest offcampus job updates, webinar, hackathons, resume review and a lot more :heart::heart:
-
-<div align="left">
-  <a href="https://www.linkedin.com/in/amanchowdhury046/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="linkedin logo"  />
-  </a>
-  <a href="https://www.youtube.com/@amanchowdhury046" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Youtube&logo=youtube&label=&color=FF0000&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="youtube logo"  />
-  </a>
-  <a href="https://telegram.me/offcampus_phodenge" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Telegram&logo=telegram&label=&color=2CA5E0&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="telegram logo"  />
-  </a>
-  <a href="https://www.instagram.com/aman_chowdhury_046/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="instagram logo"  />
-  </a>
-	<a href="https://whatsapp.com/channel/0029Va9Q0lkDZ4LYNx6ukw2u" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Whatsapp&logo=Whatsapp&label=&color=25D366&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="whatsapp logo"  />
-  </a>
+<div align="center">
+  <img src="static/img/mark.svg" width="60" alt="">
+  <h1>Examdesk</h1>
+  <strong>Online Examination Management System</strong>
+  <p>Create timed multiple-choice exams, save answers as students work and review results by exam.</p>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#admin-guide">Admin guide</a> ·
+  <a href="#student-guide">Student guide</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#testing">Tests</a>
 </div>
 
-###
+<br>
+
+![Student dashboard with search, exam durations and completion counts](docs/dashboard.png)
+
+## Quick start
+
+Use Python 3.11–3.13. If you already have the project, open the folder containing `app.py` and skip the clone step.
+
+```bash
+git clone https://github.com/krishnavermac/online-examination-system.git
+cd online-examination-system
+```
+
+### macOS and Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 app.py
+```
+
+<details>
+<summary>Windows PowerShell</summary>
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
+
+For the remaining commands, replace `python3` with `.\.venv\Scripts\python.exe`.
+
+</details>
+
+Open [localhost:8000](http://localhost:8000). The app creates the database on first launch. Keep the server running. For additional commands, open a second terminal in the project folder and activate the same virtual environment.
+
+**Want to try a sample exam?** Run `python3 create_exams.py` and refresh the dashboard. This adds six exams with 31 questions to an empty database and skips existing titles. It creates no users or scores.
+
+<details>
+<summary>Preview the sign-in screen</summary>
+
+![Examdesk sign-in page with a link to student registration](docs/login.png)
+
+</details>
+
+## Admin guide
+
+### 1. Create an administrator account
+
+An administrator with terminal access creates the account once. Use an unused email address and enter a password of 8–128 characters twice when prompted.
+
+```bash
+python3 -m flask --app app create-admin admin@example.com
+```
+
+When you see `Admin created.`, open [Examdesk](http://localhost:8000) and sign in with those credentials. Public registration always creates a student account.
+
+### 2. Create an exam
+
+1. Open **Exam library** and select **Create exam**.
+2. Enter the exam title, an optional description and a duration from 1 to 360 minutes.
+3. Select **Create and add questions**. The exam stays in **Draft** until you save a question.
+
+### 3. Add questions and publish
+
+Enter the question, fill in all four options, select the radio button beside the correct answer and click **Add question**. Repeat for each question. To return later, select **Questions** beside the exam in **Exam library**.
+
+> [!IMPORTANT]
+> Saving the first question automatically makes the exam **Available** to students. Finish adding questions before inviting students to begin. Each attempt keeps the question list it had at the start.
+
+**Example question for a Data Structures exam**
+
+Which data structure is typically used for breadth-first search?
+
+| A | B | C | D |
+| --- | --- | --- | --- |
+| Stack | Queue | Heap | Binary search tree |
+
+Mark **B — Queue** as correct.
+
+### 4. Review performance
+
+Open **Analytics** to see total attempts, the number of distinct students tested and the overall average. The exam table shows the attempt count and the average, lowest and highest percentage scores for each exam.
+
+![Administrator analytics with illustrative scores for six exams](docs/analytics.png)
+
+## Student guide
+
+1. **Sign in or register.** Open [Examdesk](http://localhost:8000), choose **Create student account**, enter your email and password, then select **Create account**. Returning students can sign in directly.
+2. **Find your exam.** In **My exams**, search by title and check the number of questions and time limit.
+3. **Confirm your start.** Select **Start exam** to read the rules. Choose **Cancel** to go back or **Begin exam** to start the timer and use your single attempt.
+4. **Answer the questions.** Select one option per question. Use **Previous**, **Next** or the numbered buttons in **Question overview** to navigate. Check for **All answers saved**. If a save fails, reconnect and select **Retry save**.
+5. **Submit once.** Select **Submit exam** and review the unanswered count. Choose **Keep working** to return or **Submit now** to finish.
+6. **Review your score.** Open **View result** on the exam card or go to **Results**. Each question shows your answer and whether it was correct, incorrect or skipped.
+
+![Timed exam showing a selected answer, countdown and question navigation](docs/exam.png)
+
+### One attempt per student per exam
+
+| Event | What happens |
+| --- | --- |
+| Refresh, close the browser or sign in again | **Resume exam** reopens the same attempt. The original deadline stays in effect. |
+| Hide the exam tab three times | The third recorded switch ends the attempt and grades saved answers. |
+| Run out of time | The server grades the last saved answers and ignores late changes. |
+| Submit or reopen a completed exam | **View result** opens the existing score. A second attempt is unavailable. |
+
+Each correct answer earns **1 point**. Wrong and skipped answers earn **0 points**. A score of 4 out of 5 is 80%. Analytics average individual percentage scores so exams with different question counts remain comparable.
+
+## Tech stack
+
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Frontend | HTML5, CSS, JavaScript, Jinja2 | Responsive pages, countdown, question navigation and autosave |
+| Backend | Python, Flask | Request handling, role-specific routes and server-side grading |
+| Authentication | Flask-Login, Werkzeug | Login sessions and password hashing |
+| Form protection | Flask-WTF | CSRF validation for forms and answer saves |
+| Data storage | SQLite, SQLAlchemy, Flask-SQLAlchemy | Persistent accounts, exams, attempts, results and aggregate queries |
+| Testing and CI | Python unittest, GitHub Actions | Automated workflow tests on Python 3.11, 3.12 and 3.13 |
+| Deployment | Gunicorn | Optional WSGI server for running the Flask app |
+
+## Architecture
+
+Examdesk runs as one Flask application. Flask serves Jinja-rendered HTML for full pages and returns JSON for autosaves. The browser displays the countdown. The server controls the deadline, records answers and calculates the final score.
+
+```mermaid
+flowchart TD
+    Browser["Browser · HTML, CSS and JavaScript"]
+    App["Flask application · app.py"]
+    Auth["Authentication · auth.py"]
+    Admin["Exam management · admin.py"]
+    Student["Attempts and grading · student.py"]
+    Models["SQLAlchemy models · models.py"]
+    DB[("SQLite · database.db")]
+
+    Browser <-->|"HTTP requests, HTML and JSON"| App
+    App --> Auth
+    App --> Admin
+    App --> Student
+    Auth --> Models
+    Admin --> Models
+    Student --> Models
+    Models <--> DB
+```
+
+### How an attempt becomes a result
+
+1. **Start.** The server checks the student and exam for an existing result or unfinished attempt. A new `Attempt` stores the question IDs and deadline.
+2. **Save.** JavaScript sends selections to the student route. The server checks ownership and time before updating the stored choices.
+3. **Grade.** The server compares saved choices with the answer key. It writes one `Result` and an `Answer` for every question in the same transaction. Repeated submissions return the existing result.
+4. **Report.** Students can review their own results. Administrators see aggregate scores grouped by exam.
+
+If the browser closes, the next visit to that attempt, the student's dashboard or results list, or the admin analytics page finalizes expired attempts.
+
+<details>
+<summary>Project files and database models</summary>
+
+| Path | Responsibility |
+| --- | --- |
+| `app.py`, `config.py` | Application factory, configuration, error pages and CLI |
+| `auth.py`, `admin_required.py` | Account creation, sign-in and role checks |
+| `admin.py` | Exam creation, question entry and analytics |
+| `student.py` | Attempts, autosave, grading and result history |
+| `models.py` | Six models named User, Exam, Question, Attempt, Result and Answer |
+| `templates/`, `static/` | Jinja views, styles, scripts, icons and fonts |
+| `tests/test_workflows.py` | Automated tests for admin and student workflows |
+
+</details>
+
+## Testing
+
+Run the suite from the project directory with the virtual environment active.
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The tests use isolated in-memory databases. They cover access controls, answer recovery, duplicate submissions, deadlines, the one-attempt rule and analytics. GitHub Actions runs the suite on pushes and pull requests.
+
+## Configuration and upgrades
+
+- **Existing installations.** Stop the old app and back up `database.db`. Keep it beside `app.py` to preserve accounts, exams and scores. Earlier results count toward the attempt limit. If several results exist for one exam, the dashboard links to the latest and history retains all of them.
+- **Schema changes.** Startup creates missing tables but does not add constraints to existing tables. Finish exams that use the original session-only timer before upgrading. Review older administrator accounts before sharing access.
+- **Environment.** Set a persistent random `SECRET_KEY` across workers. The local fallback changes on restart. Set `HTTPS_ONLY=1` behind HTTPS. Use `DATABASE_URL` to override SQLite storage and `PORT` to change the default port of 8000.
+- **Serving the app.** To try Gunicorn locally, run `gunicorn --bind 127.0.0.1:8000 'app:create_app()'`. Use persistent database storage and a migration plan before publishing.
+- **Exam integrity.** Visibility tracking and clipboard restrictions run in the browser. They cannot verify a student's identity or guarantee exam integrity.
 
 ---
 
+Built by [Krishna Verma](https://github.com/krishnavermac) · Electronics and Communication Engineering, IIIT Allahabad
 
-## Most Asked OOPS Interview Questions
-
-### 1: What is OBJECT-ORIENTED PROGRAMMING?
-
-**Answer**: Object-oriented programming is a programming paradigm built on the concept of objects.
-
-In Other Words, it is an approach to problem-solving where all computations are carried out using objects.
-
----
-
-### 2: Class and Object
-
-**Answer**: 
-
-**Class**: A class is the building block that leads to Object-Oriented programming. It is a user-defined datatype, which holds its own data members and member functions, which can be accessed and used by creating an instance of that class.
-
-**Object**: An Object is an instance of a Class. When a class is defined, no memory is allocated but when it is instantiated (i.e. an object is created) memory is allocated.
-
-```c++
-#include <bits/stdc++.h>
-using namespace std;
-class Person{
-	// Access specifier
-	public:
-
-	// Data Members
-	string name;
-
-	// Member Functions()
-	void printname(){
-	   cout << "Person name is: " << name;
-	}
-};
-
-int main() {
-
-	// Declare an object of class Person
-	Person obj1;
-
-	// accessing data member
-	obj1.name = "Thanos";
-
-	// accessing member function
-	obj1.printname();
-	return 0;
-}
-
-```
-
-**Output**
-> Person name is: Thanos
-
----
-
-### 3: Constructor
-
-**Answer**: 
-
-- Constructors are special class members which are called by the compiler every time an object of that class is instantiated.
-
-- Constructors have the same name as the class and may be defined inside or outside the class definition.
-
-There are 3 types of constructors:
-
-    1. Default constructors
-    2. Parameterized constructors
-    3. Copy constructors
-
-1. **Default Constructor**: Default constructor is the constructor which doesn’t take any argument. It has no parameters.
-
-2. **Parameterized Constructor**: A constructor is called Parameterized Constructor when it accepts a specific number of parameters.
-
-3. **Copy Constructor**: A copy constructor is a member function which initializes an object using another object of the same class.
-
-#### Characteristics of the constructor:
-
-- Constructor has the same name as the class itself.
-- Constructors don’t have a return type.
-- A constructor is automatically called when an object is created.
-- It must be placed in the public section of class.
-- If we do not specify a constructor, C++ compiler generates a default constructor for object (expects no parameters and has an empty body).
-- Constructors can be overloaded.
-- Constructor cannot be declared virtual.
-
-```C++
-#include <bits/stdc++.h>
-using namespace std;
-
-class student
-{
-     string name;
-     public:
-       int age;
-       bool gender;
-    
-    // Default Constructor
-    student(){
-      cout<<"Default Constructor"<<endl;
-    }
-    
-    // Parameterised Constructor
-    student(string s, int a, int b)  
-    {
-       name = s;
-       age = a;
-       gender = b;
-       cout <<"parameterised constructor"<<endl;
-    }
-
-    // Copy Constructor
-    student (student &p){              
-      name = p.name;
-      age = p.age;
-      gender = p.gender;
-      cout<<"copy constructer"<<endl;
-    }
-
-    void printinfo()
-    {
-        cout << "Name = ";
-        cout << name << endl;
-        cout << "Age = ";
-        cout << age << endl;
-        cout << "Gender = ";
-        cout << gender << endl;
-        cout << "\n";
-    }
-};
-
-int main()
-{   
-    // Default Constructer Call
-    student s1;
-    s1.printinfo();
-    // Parameterised Constructer Call
-    student s2("sumeet", 20, 1);
-    s2.printinfo();
-    // Copy Constructor Call
-    student s3(s2);
-    s3.printinfo();
-
-    return 0;
-}
-
-```
-
-**Output**
->Default Constructor\
-Name = \
-Age = 2 \
-Gender = 0 
-
->parameterised constructor \
-Name = sumeet \
-Age = 20 \
-Gender = 1 
-
->copy constructer \
-Name = sumeet \
-Age = 20 \
-Gender = 1 
-
----
-
-
-### 4: Destructor
-
-**Answer**: 
-
-- A destructor is also a special member function as a constructor. Destructor destroys the class objects created by the constructor. 
-
-- Destructor has the same name as their class name preceded by a tiled (~) symbol.
-
-#### Characteristics of the constructor:
-
-- Destructor is invoked automatically by the compiler when its corresponding constructor goes out of scope and releases the memory space that is no longer required by the program.
-- Destructor neither requires any argument nor returns any value therefore it cannot be overloaded.
-- Destructor cannot be declared as static and const.
-- Destructor should be declared in the public section of the program.
-
-```C++
-#include <iostream>
-using namespace std;
-
-int count = 0 ;
-
-class num{
-public:
-    num(){ // Constructor
-        count++;
-        cout << "This is the time when constructor is called for object number" << count << endl;
-    }
-
-    ~num(){ // Destructor
-        cout << "This is the time when my destructor is called for object number" << count << endl;
-        count--;
-    }
-};
-
-```
-
----
-
-
-### 5: The main features of OOPs?
-
-**Answer**: The main four pillar of oops are given below.
-
-![pillar of OPPS](/assets/images/pillar_of_OOPS.png)
-
-
----
-
-### 6: Inheritance
-
-**Answer**: Inheritance is one of the most important features of Object-Oriented Programming. The capability of a class to derive properties and characteristics from another class is called Inheritance.
-
-
-**Real Life Example**
-
-<img src="/assets/images/inheritance.png" width="400" height="400">
-
-There are 5 types of Inheritance:
-
-    1. Single Inheritance
-    2. Multiple Inheritance
-    3. Multilevel Inheritance
-    4. Hierarchical Inheritance.
-    5. Hybrid Inheritance.
-
-1. **Single Inheritance**: When a subclass(child) is inherited from a base class is called single inheritance.
-
-```C++
-#include<bits/stdc++.h>
-using namespace std;
-
-class A{
-    public:
-      void funcA(){
-        cout<<"Base Class"<<endl;
-      }
-};
-// Class B is inherited from Class A
-class B : public A{
-    public:
-      void funcB(){
-        cout<<"Inherited from class A"<<endl;
-      }
-};
-
-int main(){
-    B obj;
-    // As Class B inherited properties of A.
-    // We can access funcA from class B object also.
-    obj.funcA();
-    obj.funcB();
-    return 0;
-}
-```
-**Output**
-> Base Class \
-Inherited from class A
-
-
-
-2. **Multiple Inheritance**: when one subclass is inherited from more than one base class is called multiple inheritance.
-
-```C++
-#include<bits/stdc++.h>
-using namespace std;
-
-class A{
-    public:
-      void func(){
-        cout<<"Base class A"<<endl;
-      }
-};
-
-class B{
-    public:
-      void func(){
-        cout<<"Base class B"<<endl;
-      }
-};
-// Class C inherits both Class A and B
-class C : public A, public B{
-
-    public:
-      void func(){
-        cout<<"Inherited from class C"<<endl;
-      }
-};
-
-int main()
-{
-    C obj;
-    obj.A :: func();  // resolving ambiguity
-    obj.B :: func();
-    obj.func();
-    return 0;
-}
-```
-
-**Output**
->Base class A \
-Base class B \
-Inherited from class A and B
-
-
-3. **Multilevel Inheritance**: In this type of inheritance, a derived class is created from another derived class.
-
-```C++
-#include<bits/stdc++.h>
-using namespace std;
-
-class A{
-     public:
-       void funcA(){
-         cout<<"Base class A"<<endl;
-       }
-};
-// Class B inherited from Class A
-class B : public A{
-     public:
-       void funcB() {
-         cout<<"Inherted from class A"<<endl;
-       }
-};
-// Class C inherited from Class B
-class C : public B{
-     public:
-       void func() {
-         cout<<"Inherited from class B"<<endl;
-       }
-};
-
-int main()
-{
-    C obj;
-    obj.funcA();
-    obj.funcB();
-    obj.func();
-    return 0;
-}
-```
-**Output**
-> Base class A \
-Inherted from class A \
-Inherited from class B
-
-
-
-4. **Hierarchical Inheritance**: In this type of inheritance, more than one subclass is inherited from a single base class.
-
-```C++
-#include<bits/stdc++.h>
-using namespace std;
-
-class A{
-    public:
-      void funcA(){
-        cout<<"Base class A"<<endl;
-      }
-};
-// Class B inherited from Class A
-class B : public A{
-    public:
-      void funcB(){
-        cout<<"Inherited from class A"<<endl;
-      }
-};
-// Class C also inherited from Class A
-class C : public A{
-    public:
-      void funcC(){
-        cout<<"Inherited also from class A"<<endl;
-      }
-};
-
-int main()
-{
-    C obj;
-    obj.funcA();
-    obj.funcC();
-    
-    B obj2;
-    obj2.funcA();
-    obj2.funcB();
-    return 0;
-}
-```
-
-**Output**
-> Base class A \
-Inherited also from class A \
-Base class A \
-Inherited from class A
-
-
-
-5. **Hybrid Inheritance**: The inheritance in which the derivation of a class involves more than one form of any inheritance is called hybrid inheritance. Basically C++ hybrid inheritance is combination of two or more types of inheritance. It can also be called multi path inheritance.
-
-```C++
-#include <iostream>
-using namespace std;
-
-class A
-{
- 	public:
- 	  int x;
-};
-class B : public A
-{
- 	public:
-	  //constructor to initialize x in base class A
- 	  B()      
- 	  {
- 	     x = 10;
- 	  }
-};
-class C
- {
- 	public:
- 	  int y;
-	  
-	  //constructor to initialize y
- 	  C()   
- 	  {
- 	      y = 4;
-          }
-};
-
-//D is derived from class B and class C
-class D : public B, public C   
-{
- 	public:
- 	  void sum()
- 	  {
- 	      cout << "Sum = " << x + y;
- 	  }
-};
-
-int main()
-{	
-	//object of derived class D
-        D obj1;          
- 	obj1.sum();
- 	return 0;
-}               	
-```
-
-**Output**
-> Sum = 14
-
-
----
-
-
-### 7: Encapsulation
-
-**Answer**: 
-
-- In normal term encapsulation is defined as wrapping up of data and information under a single unit.
-- Encapsulation define as binding together the data and function that manipulates them.
-
-**Advantages**
-
-- Increased security of data.
-- Encapsulation allows access to a level without revealing the complex details below that level.
-- It reduces human errors.
-- Makes the application easier to understand.
-
-**Real Life Example**
-
-<img src="/assets/images/encapsulation.png" width="400" height="400">
-
-```C++
-#include<iostream>
-using namespace std;
-
-class Encapsulation
-{
-	private:
-	  // data hidden from outside world
-	  int x;
-		
-	public:
-	  // function to set value of
-	  // variable x
-	  void set(int a)
-	  {
-		x =a;
-	  }
-		
-	  // function to return value of
-	  // variable x
-	  int get()
-	  {
-		return x;
-	  }
-};
-int main()
-{
-	Encapsulation obj;
-	
-	obj.set(5);
-	
-	cout<<obj.get();
-	return 0;
-}
-```
-
-**Output**
-> 5
-
----
-
-### 8: Abstraction
-
-**Answer**: 
-
-- Data Abstraction is one of the most essential and important feature of Object Oriented Programming in c++.
-- Abstraction means displays only the relevant attributes of objects and hides the unnecessary details like the background details and implementation.
-
-**Advantages**
-
-- Helps user to avoid writing the low level code.
-- Avoids code duplication and increases reusability.
-- Helps to increase security of an application or program as only required details are provided to the user.
-
-**Real Life Example**
-
-<img src="/assets/images/abstraction.png" width="400" height="400">
-
-
-```C++
-#include <iostream>
-using namespace std;
-
-class implementAbstraction {
-private:
-   int a, b;
-
-public:
-   // method to set values of
-   // private members
-   void set(int x, int y)
-   {
-	a = x;
-	b = y;
-   }
-
-   void display()
-   {
-	cout << "a = " << a << endl;
-	cout << "b = " << b << endl;
-   }
-};
-
-int main()
-{
-	implementAbstraction obj;
-	obj.set(10, 20);
-	obj.display();
-	return 0;
-}
-```
-
-**Output**
-> a = 10 \
-b = 20
-
----
-
-### 9: Polymorphism
-
-**Answer**: 
-
-- The word polymorphism means having many forms. Polymorphism occurs when there is a hierarchical mode inheritance.
-- C++ polymorphism means that a call to a member function will cause a different function to be executed depending on the type of object that invokes the function.
-
-
-**Advantages**
-
-Polymorphism in C++ allows us to reuse code by creating one function that’s usable for multiple uses. We can also make operators polymorphic and use them to add not only numbers but also combine strings. This saves time and allows for a more streamlined program.
-
-**Real Life Example**
-
-<img src="/assets/images/polymorphism.png" width="400" height="400">
-
-
-There are 2 types of Polymorphism:
-
-    1. Compile time Polymorphism
-    2. Run time Polymorphism
-   
-1. **Compile time Polymorphism**: Compile-time polymorphism is a polymorphism that is, the function call is resolved during the compilation process.
-
-We can achieve Compile-time polymorphism by two ways:
-
-1. **Function overloading**
-
-- When there are multiple functions with the same name but take different parameters as an arguments then these function are said to be overloaded.
-- Functions can be overloaded by changing the number of arguments or and changing the type of arguments.
-
-
-```C++
-#include<bits/stdc++.h>
-using namespace std;
-
-class Simple
-{
-  public :
-    void fun()
-    {
-        cout<<"function with no argument"<<endl;
-    }
-
-    void fun(int x)
-    {
-        cout <<"function with int argument"<<endl;
-    }
-    void fun(double x)
-    {
-        cout<<"function with double argument"<<endl;
-    }
-};
-
-int main()
-{
-    Simple obj;
-    obj.fun();
-    obj.fun(4);
-    obj.fun(4.5);
-    return 0;
-}
-```
-
-**Output**
-> function with no argument \
-function with int argument \
-function with double argument
-
-
-2. **Operator Overloading**: C++ also provides the option to overload operators So a single operator ‘+’, when placed between integer operands, adds them and when placed between string operands, concatenates them.
-
-```C++
-#include<iostream>
-using namespace std;
-
-class Complex {
-private:
-   int real, imag;
-public:
-   Complex(int r = 0, int i = 0) {real = r; imag = i;}
-	
-   // This is automatically called when '+' is used with
-   // between two Complex objects
-   Complex operator + (Complex const &obj) {
-	   Complex res;
-	   res.real = real + obj.real;
-	   res.imag = imag + obj.imag;
-	   return res;
-   }
-   void print() { cout << real << " + i" << imag << '\n'; }
-};
-
-int main()
-{
-	Complex c1(10, 5), c2(2, 4);
-	Complex c3 = c1 + c2;
-	c3.print();
-}
-```
-
-**Output**
-> 12 + i9
-
-
-2. Runtime Polymorphism
-
-- Runtime polymorphism is also known as dynamic polymorphism or late binding. In runtime polymorphism, the function call is resolved at run time.
-- This type of polymorphism is achieved by Function Overriding or Virtual function.
-
-**Virtual Function**
-- Virtual is a keyword in C++
-- A virtual function is a member function in the base class that we expect to redefine in derived classes
-- When a virtual function is defined in a base class, then in runtime on the basis of type of object assigned to it, the respective class function is called.
-
-
-```C++
-#include <iostream>
-using namespace std;
-
-class Base {
-   public:
-    virtual void print() {
-        cout << "Base Class Function" << endl;
-    }
-};
-
-class Derived : public Base {
-   public:
-    void print() {
-        cout << "Derived Class Function" << endl;
-    }
-};
-
-int main() {
-    // Create the pointer of base class
-    Base* bptr;
-    // Create the object of base and derived class
-    Base base;
-    Derived derived;
-    
-    // In runtime, its depend on which class object
-    // we are assigning in base pointer.
-    
-    // Base Class print function will call,
-    // as we assign base class object
-    bptr = &base;
-    bptr->print();
-    
-    // Derived Class print function will call,
-    // as we assign derived class object
-    bptr = &derived;
-    bptr->print();
-
-    return 0;
-}
-```
-
-**Output**
-> Base Class Function \
-Derived Class Function
-
----
-
-### 10: Abstract Class
-
-**Answer**
-
-- Sometimes implementation of all function cannot be provided in a base class because we don’t know the implementation. Such a class is called abstract class.
-Example, let Shape be a base class. We cannot provide implementation of function draw() in Shape, but we know every derived class must have implementation of draw().
-- Class is Abstract, if we have atleast one pure virtual function.
-
----
-
-### 11: Pure Virtual Function
-
-**Answer**
-
-- Also called Absract function.
-- A pure virtual function in c++, is a virtual function for which we can have implementation, but we must override that function in the derived class, otherwise the derived class will also become abstract class.
-
-```
-class X
-{
-	public:
-	virtual void show() = 0; // pure virtual func
-};
-```
-
----
-
-### 12: Friend Class & Friend Function
-
-#### Friend Class
-
-**Answer**
-
-- A friend class can access private and protected members of other class in which it is declared as friend.
-- It is sometimes useful to allow a particular class to access private members of other class.
-
-
-```C++
-#include<iostream>
-using namespace std;
-
-class A{
-   int x;
-   public:
-			
-    A(){
-       x=10;
-    }
-    friend class B; //friend class
-};
-
-class B{
-    public:
-      void display(A &t){
-	 cout<<endl<<"The value of x="<<t.x;
-      }
-};
-
-int main(){
-	A _a;
-	B _b;
-	_b.display(_a);
-	return 0;
-}
-```
-
-**Output**
->  The value of x=10
-
-
-#### Friend Function
-
-**Answer**
-
-- Like a friend class, a friend function can be granted special access to private and protected members of a class in C++.
-- They are the non-member functions that can access and manipulate the private and protected members of the class for they are declared as friends.
-
-
-```C++
-#include <iostream>
-using namespace std;
- 
-class Base {
-private:
-    int a;
- 
-protected:
-    int b
- 
-public:
-    Base()
-    {
-        a = 1;
-        b = 2;
-    }
-     
-     // friend function declaration
-    friend void func(base& obj);
-};
- 
- 
-// friend function definition
-void func(base& obj)
-{
-    cout << "Private Variable: " << obj.a << endl;
-    cout << "Protected Variable: " << obj.b;
-}
- 
-// driver code
-int main()
-{
-    Base obj;
-    funcobj);
- 
-    return 0;
-    
- }
-```
-
-**Output**
->  Private Variable: 1 \
-Protected Variable: 2
-
-
----
-
-### 13: Access Modifiers
-
-- **Private** – The access level of a private modifier is only within the class. It cannot be accessed from outside the class.
-- **Default** – The access level of a default modifier is only within the package. It cannot be accessed from outside the package. If you do not specify any access level, it will be the default.
-- **Protected** – The access level of a protected modifier is within the package and outside the package through child class. If you do not make the child class, it cannot be accessed from outside the package.
-- **Public** – The access level of a public modifier is everywhere. It can be accessed from within the class, outside the class, within the package and outside the package.
-
-
----
-
-### Thanks for Reading 
-
-<img src="/assets/images/save.png" width="600" height="200">
-
----
-
-###
-
-#### Join us for all the latest offcampus job updates, webinar, hackathons, resume review and a lot more :heart::heart:
-
-<div align="left">
-  <a href="https://www.linkedin.com/in/amanchowdhury046/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="linkedin logo"  />
-  </a>
-  <a href="https://www.youtube.com/@amanchowdhury046" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Youtube&logo=youtube&label=&color=FF0000&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="youtube logo"  />
-  </a>
-  <a href="https://telegram.me/offcampus_phodenge" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Telegram&logo=telegram&label=&color=2CA5E0&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="telegram logo"  />
-  </a>
-  <a href="https://www.instagram.com/aman_chowdhury_046/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="instagram logo"  />
-  </a>
-  <a href="https://whatsapp.com/channel/0029Va9Q0lkDZ4LYNx6ukw2u" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Whatsapp&logo=Whatsapp&label=&color=25D366&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="whatsapp logo"  />
-  </a>
-</div>
-
-###
-
----
+[DM Sans license](static/fonts/LICENSE.txt) · [Lucide icon license](static/img/lucide-license.txt)
