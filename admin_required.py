@@ -1,17 +1,21 @@
-from flask_login import current_user
-from flask import redirect, url_for, flash
 from functools import wraps
+from flask import abort
+from flask_login import current_user, login_required
 
-def admin_required(func):
-    @wraps(func)
-    def wrapper(*args, **kwargs):
-        if not current_user.is_authenticated:
-            flash("Please login first", "warning")
-            return redirect(url_for("login"))
 
-        if current_user.role != "admin":
-            flash("Access denied: Admins only", "danger")
-            return redirect("/student/dashboard")
+def require_role(role):
+    def decorate(view):
+        @wraps(view)
+        @login_required
+        def guard(*args, **kwargs):
+            if current_user.role != role:
+                abort(403)
+            return view(*args, **kwargs)
 
-        return func(*args, **kwargs)
-    return wrapper
+        return guard
+
+    return decorate
+
+
+admin_required = require_role("admin")
+student_required = require_role("student")

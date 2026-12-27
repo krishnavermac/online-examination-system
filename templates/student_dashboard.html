@@ -1,42 +1,53 @@
 {% extends "base.html" %}
-{% block title %}Student Dashboard{% endblock %}
-
+{% block title %}My exams{% endblock %}
 {% block content %}
-<h3 class="dashboard-title">Available Exams</h3>
-
-<div class="card shadow">
-    <div class="card-body">
-
-        {% if exams %}
-            <table class="table table-hover">
-                <thead class="table-light">
-                    <tr>
-                        <th>#</th>
-                        <th>Exam Title</th>
-                        <th>Description</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for exam in exams %}
-                    <tr>
-                        <td>{{ loop.index }}</td>
-                        <td>{{ exam.title }}</td>
-                        <td>{{ exam.description }}</td>
-                        <td>
-                            <a href="/student/start-exam/{{ exam.id }}"
-                               class="btn btn-sm btn-primary">
-                                Start Exam
-                            </a>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        {% else %}
-            <p class="text-muted">No exams available.</p>
-        {% endif %}
-
-    </div>
+<section class="hero">
+  <span class="eyebrow">Student dashboard</span>
+  <h1>Welcome back, {{ display }}!</h1>
+  <div class="numbers">
+    <span>{{ icon('bookOpen') }} <strong>{{ available }}</strong> available</span>
+    <span>{{ icon('clock3') }} <strong>{{ active|length }}</strong> in progress</span>
+    <span>{{ icon('circleCheck') }} <strong>{{ completed }}</strong> completed</span>
+  </div>
+</section>
+<div class="heading">
+  <h2>My exams</h2>
+  <label class="search">{{ icon('search') }}<input type="search" id="search" aria-label="Search exams" placeholder="Search exams"></label>
 </div>
+<div class="grid">
+{% for exam,n in rows %}
+  {% set ongoing=exam.id in active %}
+  {% set finished=exam.id in done %}
+  <article class="card" data-title="{{ exam.title }}">
+    <div class="split">
+      {{ subject(exam) }}
+      {% if ongoing %}<span class="badge amber">In progress</span>
+      {% elif finished %}<span class="badge">{{ icon('check') }}Completed</span>{% endif %}
+    </div>
+    <h3>{{ exam.title }}</h3>
+    <p>{{ exam.description or 'Choose the best answer for each question.' }}</p>
+    <div class="meta">
+      <span>{{ icon('listChecks') }}{{ n }} question{{ 's' if n!=1 }}</span><span>{{ icon('clock3') }}{{ exam.duration }} min</span>
+    </div>
+    {% if finished %}
+    <a class="button soft" href="{{ url_for('student.result', result_id=done[exam.id]) }}">View result {{ icon('arrowRight') }}</a>
+    {% else %}
+    <form method="post" action="{{ url_for('student.start_exam',exam_id=exam.id) }}" data-start="{{ exam.title }}" data-minutes="{{ exam.duration }}" {% if ongoing %}data-resume{% endif %}>
+      {{ csrf() }}
+      <button class="{{ 'primary' if ongoing else 'soft' }}">{{ 'Resume exam' if ongoing else 'Start exam' }}{{ icon('arrowRight') }}</button>
+    </form>
+    {% endif %}
+  </article>
+{% else %}
+<div class="empty">No exams available yet. Your instructor can add questions to publish an exam.</div>
+{% endfor %}
+</div>
+<div class="empty" hidden id="none">No matching exams. Try a different title.</div>
+<dialog id="intro">
+  <p class="eyebrow">Before you begin</p><h2 id="exam-name"></h2>
+  <p><strong>One attempt only.</strong> Clicking <b>Begin exam</b> starts your only attempt. You can resume it until the deadline.</p>
+  <p>You have <b id="minutes"></b> minutes. The timer continues if you leave. We grade saved answers when time runs out.</p>
+  <p>Keep this tab visible. Hiding it three times ends your attempt. Copy and paste are disabled.</p>
+  <div class="actions"><button class="outline" data-close>Cancel</button><button id="begin">Begin exam {{ icon('arrowRight') }}</button></div>
+</dialog>
 {% endblock %}

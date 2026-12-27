@@ -1,56 +1,25 @@
 {% extends "base.html" %}
-{% block title %}Add Question{% endblock %}
-
+{% block title %}Manage questions{% endblock %}
 {% block content %}
-<h3 class="dashboard-title">Add Question</h3>
-
-<div class="row">
-    <div class="col-md-8">
-        <div class="card shadow">
-            <div class="card-body">
-
-                <form method="POST">
-
-                    <div class="mb-3">
-                        <label class="form-label">Question</label>
-                        <textarea name="question_text" class="form-control"
-                                  rows="2" required></textarea>
-                    </div>
-
-                    <div class="mb-2">
-                        <input name="option_a" class="form-control" placeholder="Option A" required>
-                    </div>
-
-                    <div class="mb-2">
-                        <input name="option_b" class="form-control" placeholder="Option B" required>
-                    </div>
-
-                    <div class="mb-2">
-                        <input name="option_c" class="form-control" placeholder="Option C" required>
-                    </div>
-
-                    <div class="mb-2">
-                        <input name="option_d" class="form-control" placeholder="Option D" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Correct Answer</label>
-                        <select name="correct_option" class="form-select" required>
-                            <option value="A">Option A</option>
-                            <option value="B">Option B</option>
-                            <option value="C">Option C</option>
-                            <option value="D">Option D</option>
-                        </select>
-                    </div>
-
-                    <button class="btn btn-success w-100">
-                        Save Question
-                    </button>
-
-                </form>
-
-            </div>
-        </div>
-    </div>
+{{ back('Exam library') }}
+<h2>{{ exam.title }}</h2>
+<div class="editor">
+  <form class="panel stack" method="post">
+    {{ csrf() }}
+    <h3>Add question</h3>
+    <label>Question<textarea required name="question_text" maxlength="300">{{ request.form.get('question_text','') }}</textarea></label>
+    <fieldset><legend>Choose the correct answer</legend>
+    {% for k in 'ABCD' %}
+      <div class="option"><input required type="radio" name="correct_option" value="{{ k }}" aria-label="Mark {{ k }} correct" {% if request.form.get('correct_option')==k %}checked{% endif %}>
+        <input required name="option_{{ k|lower }}" maxlength="200" placeholder="Option {{ k }}" aria-label="Option {{ k }}" value="{{ request.form.get('option_'~k|lower,'') }}"></div>
+    {% endfor %}
+    </fieldset>
+    <button>{{ icon('plus') }} Add question</button>
+  </form>
+  <div class="panel bank">
+    <h3>Questions ({{ questions|length }})</h3>
+    {% for q in questions %}<div>{{ loop.index }}. {{ q.question_text }}<small>Correct · {{ q.correct_option }}. {{ q|attr('option_'~q.correct_option|lower) }}</small></div>
+    {% else %}<p>Add the first question to publish this exam.</p>{% endfor %}
+  </div>
 </div>
 {% endblock %}

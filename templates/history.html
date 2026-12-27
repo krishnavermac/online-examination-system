@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<div class="heading"><h1>My results</h1></div>
+<section class="list">
+{% for r,e in history %}
+<a class="row" href="{{ url_for('student.result',result_id=r.id) }}">
+  {{ subject(e) }}<div class="expand"><h3>{{ e.title }}</h3><small>{{ r.score }} of {{ r.total_questions }} correct</small></div>
+  <strong>{{ (100*r.score/(r.total_questions or 1))|round|int }}%</strong>{{ icon('chevronRight') }}
+</a>
+{% else %}
+<div class="empty">Your scores and answers will appear here after your first exam. <a href="{{ home }}">Browse exams</a></div>
+{% endfor %}
+</section>
+{% endblock %}

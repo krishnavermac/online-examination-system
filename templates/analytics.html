@@ -1,31 +1,23 @@
 {% extends "base.html" %}
-{% block title %}Analytics Dashboard{% endblock %}
-
+{% block title %}Analytics{% endblock %}
+{% macro pct(value) %}{{ (value|round(1)|string ~ '%') if value!=none else '—' }}{% endmacro %}
 {% block content %}
-
-<h2 class="mb-4">📊 Exam Analytics Dashboard</h2>
-
-<table class="table table-bordered table-striped">
-    <thead class="table-dark">
-        <tr>
-            <th>Exam Name</th>
-            <th>Total Attempts</th>
-            <th>Average Score</th>
-            <th>Highest Score</th>
-            <th>Lowest Score</th>
-        </tr>
-    </thead>
+<div class="heading"><div><span class="eyebrow">Administrator</span><h1>Exam analytics</h1></div></div>
+<div class="grid stats">
+  {% for title,value,symbol in [('Total attempts',summary[0],'listChecks'),('Students tested',summary[1],'users'),('Average score',pct(summary[2]),'chartColumn')] %}
+  <div class="panel"><span class="subject s{{ loop.index0 }}">{{ icon(symbol) }}</span><div><small>{{ title }}</small><h2>{{ value }}</h2></div></div>
+  {% endfor %}
+</div>
+<section class="list">
+  <h3 class="inset">Performance by exam</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Exam</th><th>Attempts</th><th>Average</th><th>Lowest</th><th>Highest</th></tr></thead>
     <tbody>
-        {% for exam_id, title, attempts, avg, max_s, min_s in analytics_data %}
-        <tr>
-            <td>{{ title }}</td>
-            <td>{{ attempts or 0 }}</td>
-            <td>{{ avg | round(2) if avg else 0 }}</td>
-            <td>{{ max_s or 0 }}</td>
-            <td>{{ min_s or 0 }}</td>
-        </tr>
-        {% endfor %}
+      {% for exam,n,avg,low,high in rows %}
+        <tr><td><div>{{ subject(exam) }}{{ exam.title }}</div></td><td>{{ n }}</td>
+        <td><div><progress aria-label="Average score" max="100" value="{{ avg or 0 }}"></progress>{{ pct(avg) }}</div></td><td>{{ pct(low) }}</td><td>{{ pct(high) }}</td></tr>
+      {% else %}<tr><td colspan="5">Create an exam to see performance here.</td></tr>{% endfor %}
     </tbody>
-</table>
-
+  </table></div>
+</section>
 {% endblock %}

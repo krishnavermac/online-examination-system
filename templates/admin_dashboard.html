@@ -1,51 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Admin Dashboard{% endblock %}
-
+{% block title %}Exam library{% endblock %}
 {% block content %}
-<h3 class="dashboard-title">Admin Dashboard</h3>
-
-<a href="/admin/create-exam" class="btn btn-primary mb-3">
-    + Create New Exam
-</a>
-
-<div class="card shadow">
-    <div class="card-body">
-
-        {% if exams %}
-            <table class="table table-hover">
-                <thead class="table-light">
-                    <tr>
-                        <th>#</th>
-                        <th>Title</th>
-                        <th>Description</th>
-                        <th>Action</th>   
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for exam in exams %}
-                    <tr>
-                        <td>{{ loop.index }}</td>
-                        <td>{{ exam.title }}</td>
-                        <td>{{ exam.description }}</td>
-                        <td>
-                            
-                            <a href="/admin/add-question/{{ exam.id }}"
-                               class="btn btn-sm btn-secondary">
-                                Add Question
-                            </a>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        {% else %}
-            <p class="text-muted">No exams created yet.</p>
-        {% endif %}
-
-    </div>
+<div class="heading"><div><span class="eyebrow">Administrator</span><h1>Exam library</h1></div>
+<a class="button" href="{{ url_for('admin.create_exam') }}">{{ icon('plus') }} Create exam</a></div>
+<div class="list">
+{% for exam,n in rows %}
+  <div class="row">
+    {{ subject(exam) }}
+    <div class="expand"><h3>{{ exam.title }}</h3>
+      <small>{{ n }} question{{ 's' if n!=1 }} &nbsp; · &nbsp; {{ exam.duration }} min</small></div>
+    <span class="badge {{ '' if n else 'amber' }}">{{ 'Available' if n else 'Draft' }}</span>
+    <a class="button outline" href="{{ url_for('admin.add_question',exam_id=exam.id) }}">Questions {{ icon('chevronRight') }}</a>
+  </div>
+{% else %}
+  <div class="empty">Create your first exam, then add questions to publish it.</div>
+{% endfor %}
 </div>
-<a href="/admin/analytics" class="btn btn-info mb-3">
-    📊 View Analytics Dashboard
-</a>
-
 {% endblock %}

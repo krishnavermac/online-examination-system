@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <span class="eyebrow">Error {{ code }}</span>
+  <h2>{{ {403:'Access restricted',404:'Page unavailable',409:'This exam is unavailable',413:'Request too large'}.get(code,'Request expired or invalid') }}</h2>
+  <p>Return to your home page and try again.</p>
+  {{ back('Go home') }}
+</section>
+{% endblock %}

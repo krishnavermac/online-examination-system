@@ -1,11 +1,16 @@
 {% extends "base.html" %}
+{% block title %}New exam{% endblock %}
 {% block content %}
-<h3>Create Exam</h3>
-
-<form method="POST" class="col-md-6">
-    <input name="title" class="form-control mb-2" placeholder="Exam title" required>
-    <textarea name="description" class="form-control mb-2" placeholder="Description"></textarea>
-    <input type="number" name="duration" class="form-control mb-2" value="5" required>
-    <button class="btn btn-success w-100">Create</button>
-</form>
+<div class="narrow">
+  {{ back('Exam library') }}
+  <form class="stack panel" method="post">
+    {{ csrf() }}
+    <h2>Create exam</h2>
+    <label>Exam title<input name="title" required maxlength="100" placeholder="e.g. Data Structures" value="{{ request.form.get('title','') }}"></label>
+    <label>Description (optional)<textarea name="description" maxlength="200" placeholder="What topics will the exam cover?">{{ request.form.get('description','') }}</textarea></label>
+    <label>Duration in minutes<input type="number" name="duration" min="1" max="360" required value="{{ request.form.get('duration',20) }}"></label>
+    <small>Students can start the exam once you add the first question.</small>
+    <button>Create and add questions {{ icon('arrowRight') }}</button>
+  </form>
+</div>
 {% endblock %}

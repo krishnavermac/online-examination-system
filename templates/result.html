@@ -1,18 +1,24 @@
 {% extends "base.html" %}
+{% block title %}Exam result{% endblock %}
 {% block content %}
-
-<h3>{{ exam.title }} - Result</h3>
-<h4>Score: {{ result.score }}/{{ result.total_questions }}</h4>
-
-{% for ans, q in answers %}
-<div class="card mb-2 {% if ans.selected_option == q.correct_option %}border-success{% else %}border-danger{% endif %}">
-    <div class="card-body">
-        <p>{{ q.question_text }}</p>
-        <p>Your answer: {{ ans.selected_option }}</p>
-        <p>Correct answer: {{ q.correct_option }}</p>
-    </div>
+<div class="narrow">
+<a href="{{ url_for('student.history') }}" class="back">{{ icon('arrowLeft') }} All results</a>
+<div class="score panel">
+  <div><span class="eyebrow">Exam result</span><h2>{{ exam.title }}</h2><p>{{ result.score }} of {{ result.total_questions }} correct</p></div>
+  {% set pct=(100*result.score/(result.total_questions or 1))|round|int %}
+  <strong class="ring" style="--pct:{{ pct }}%">{{ pct }}%</strong>
 </div>
+<h2 class="section">Answer review</h2>
+{% for answer,q in answers %}
+  {% set selected=answer.selected_option %}
+  {% set correct=selected==q.correct_option %}
+  <article class="panel review">
+    <span class="badge {{ '' if correct else 'wrong' }}">{{ 'Correct' if correct else 'Incorrect' if selected else 'Skipped' }}</span>
+    <h3>{{ loop.index }}. {{ q.question_text }}</h3>
+    <p>Your answer &nbsp; <strong>{{ q|attr('option_'~selected|lower) if selected else 'Unanswered' }}</strong></p>
+    {% if not correct %}<p>Correct answer &nbsp; <strong>{{ q|attr('option_'~q.correct_option|lower) }}</strong></p>{% endif %}
+  </article>
 {% endfor %}
-
-<a href="/student/dashboard" class="btn btn-primary">Back</a>
+{{ back() }}
+</div>
 {% endblock %}
